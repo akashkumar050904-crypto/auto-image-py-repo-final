@@ -1,0 +1,44 @@
+"""
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auto Image Captioning</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hero">
+        <div class="container">
+            <h1 class="title">Auto Image Captioning</h1>
+            <p class="subtitle">Upload your images and get creative AI-generated one-liner captions.</p>
+
+            <form action="/upload" method="post" enctype="multipart/form-data" class="upload-form">
+                <input type="file" name="image" multiple required class="file-input">
+                <button type="submit" class="upload-button">Upload & Caption</button>
+            </form>
+
+            <div class="spinner" id="spinner"></div>
+
+            {% if results %}
+            <div class="results">
+                {% for result in results %}
+                <div class="result-card">
+                    <img src="/{{ result.captioned_path }}" alt="Captioned Image">
+                    <p class="caption">{{ result.caption }}</p>
+                    <a href="/{{ result.captioned_path }}" download class="download-button">Download Image</a>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', () => {
+            document.getElementById('spinner').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
+"""
